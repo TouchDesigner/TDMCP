@@ -7,7 +7,7 @@ the `td-*` skills that teach Claude how TouchDesigner networks are built.
 
 ## What you need
 
-- **[TouchDesigner](https://derivative.ca/download) 2025.33230 or later**, with `TDMCP.tox` in your project and
+- **[TouchDesigner](https://derivative.ca/download) 2025.33230 or later**, with `tdmcp.tox` in your project and
   **Active** on. The plugin always connects on port 13316, the component's
   default.
 - **Claude Desktop** on macOS or Windows, signed in to a **paid plan**: Pro,
@@ -29,7 +29,7 @@ download beyond Node.js itself.
 
 ## Quick start
 
-1. Open your project in TouchDesigner and drag `TDMCP.tox` into the network.
+1. Open your project in TouchDesigner and drag `tdmcp.tox` into the network.
    Click the new `tdmcp` node, press **P** if no parameter window is showing,
    and on its **MCP** page switch **Active** on.
 2. In Claude Desktop open **Customize → Plugins → Add → Upload plugin** and
@@ -85,7 +85,7 @@ No certs, no HTTPS toggle. `--allow-http` is sanctioned for networks where traff
   "mcpServers": {
     "touchdesigner": {
       "command": "npx",
-      "args": ["-y", "mcp-remote@0.16.6", "http://127.0.0.1:13316/mcp", "--allow-http"]
+      "args": ["-y", "mcp-remote@0.17.2", "http://127.0.0.1:13316/mcp", "--allow-http"]
     }
   }
 }
@@ -100,7 +100,7 @@ For LAN access or environments that forbid `--allow-http`. Complete [HTTPS](setu
   "mcpServers": {
     "touchdesigner": {
       "command": "npx",
-      "args": ["-y", "mcp-remote@0.16.6", "https://127.0.0.1:13316/mcp"],
+      "args": ["-y", "mcp-remote@0.17.2", "https://127.0.0.1:13316/mcp"],
       "env": { "NODE_EXTRA_CA_CERTS": "/path/to/mkcert-ca/rootCA.pem" }
     }
   }
@@ -121,10 +121,10 @@ Register through the `mcp-remote` bridge instead, the same one the bundle uses. 
 
 ```bash
 # macOS / Linux
-claude mcp add --scope local touchdesigner -- npx -y mcp-remote@0.16.6 http://127.0.0.1:13316/mcp --allow-http
+claude mcp add --scope local touchdesigner -- npx -y mcp-remote@0.17.2 http://127.0.0.1:13316/mcp --allow-http
 
 # Windows (npx is a .cmd shim, so wrap it)
-claude mcp add --scope local touchdesigner -- cmd /c npx -y mcp-remote@0.16.6 http://127.0.0.1:13316/mcp --allow-http
+claude mcp add --scope local touchdesigner -- cmd /c npx -y mcp-remote@0.17.2 http://127.0.0.1:13316/mcp --allow-http
 ```
 
 Needs Node.js 18+. `--allow-http` is safe here for the reason given under [Plain HTTP](#plain-http-recommended-for-localhost): the URL is loopback. Never use it with any other host. The version is pinned so `npx` runs the same `mcp-remote` the bundle ships instead of whatever is newest. If you already added the plain HTTP registration, remove it first with `claude mcp remove touchdesigner`.
@@ -150,7 +150,7 @@ The caller is known from the name its client gave when it connected, as shown un
 **Server disconnects immediately.** Check the log — `~/Library/Logs/Claude/mcp-server-touchdesigner.log` on macOS, `%LOCALAPPDATA%\Claude\logs\` on Windows (older installs wrote to `%APPDATA%\Claude\logs\`; **Settings → Developer** opens the right folder either way). A manual config writes `mcp-server-touchdesigner.log` there. The plugin does not get a file of its own: Desktop records it in `main.log` in the same folder, on lines tagged `[LocalMcpServerManager]` (seen on Windows), and those say only that the connection closed, not why. For the plugin, TDMCP's own event log is the better place to look: `logs/tdmcp_13316.log` in the TDMCP state folder, which the component's **Storage** page opens. On Windows a spawn error means Desktop could not launch `npx` directly, because it is a `.cmd` shim. Wrap it:
 
 ```json
-"command": "cmd", "args": ["/c", "npx", "-y", "mcp-remote@0.16.6", "http://127.0.0.1:13316/mcp", "--allow-http"]
+"command": "cmd", "args": ["/c", "npx", "-y", "mcp-remote@0.17.2", "http://127.0.0.1:13316/mcp", "--allow-http"]
 ```
 
 **`UNABLE_TO_VERIFY_LEAF_CERTIFICATE`.** HTTPS only. Node does not trust the mkcert CA; check `NODE_EXTRA_CA_CERTS` points at the right `rootCA.pem`, or switch to plain HTTP.

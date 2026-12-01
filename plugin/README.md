@@ -7,7 +7,7 @@ real-time graphics, interactive installations and live visuals, made by
 [Derivative](https://derivative.ca).
 
 This plugin is half of the connection. The other half is a small component,
-`TDMCP.tox`, that runs inside TouchDesigner.
+`tdmcp.tox`, that runs inside TouchDesigner.
 
 ## Get started
 
@@ -18,7 +18,7 @@ This plugin is half of the connection. The other half is a small component,
    LTS installer and accept its defaults. Claude Desktop uses it to run this
    plugin's connection. Skip this step if you already have Node.js 18 or
    later.
-3. **Add the component.** Download `TDMCP.tox` from the latest release at
+3. **Add the component.** Download `tdmcp.tox` from the latest release at
    [github.com/TouchDesigner/TDMCP/releases](https://github.com/TouchDesigner/TDMCP/releases).
    Open TouchDesigner and drag the file from your Downloads folder into the
    network, the large grid area. Click the new `tdmcp` node, press **P** if
@@ -38,18 +38,30 @@ Keep TouchDesigner open with **Active** on while you work.
 
 ## What's included
 
-- The connection to the `TDMCP.tox` component, on this computer only.
+- The connection to the `tdmcp.tox` component, on this computer only.
 - 19 skills that teach Claude how TouchDesigner networks are built (TDMCP
   Skills 1.4.3). They need no install of their own.
 
-Use the `TDMCP.tox` from the same release as this plugin. To update, upload the
+Use the `tdmcp.tox` from the same release as this plugin. To update, upload the
 newer plugin over this one and restart Claude Desktop.
 
 ## Safety
 
 Claude gets full control of the TouchDesigner project you allow, including
 running Python inside it, so treat the connection like a terminal on your
-computer. It only connects to TouchDesigner on this machine and sends nothing
-anywhere else. Privacy policy: <https://derivative.ca/privacy>.
+computer.
 
-More help: [Claude Desktop guide](https://github.com/TouchDesigner/TDMCP/blob/main/docs/claude-desktop.md).
+The plugin connects only to TouchDesigner on this machine (`127.0.0.1`).
+The `tdmcp.tox` component connects to two outside sites, and nothing at
+startup:
+
+- GitHub (`github.com`, `api.github.com`), when you press **Install Skills**
+  or **Update** on the component.
+- `docs.derivative.ca`, when Claude looks up documentation that the local
+  copy installed with TouchDesigner does not have.
+
+The documentation lookup sends only the page name or search term. No project
+content, code or conversation is sent, and nothing is collected or logged. Details: [Security and privacy](https://github.com/TouchDesigner/TDMCP/blob/2025.30000/docs/security.md).
+Privacy policy: <https://derivative.ca/privacy>.
+
+More help: [Claude Desktop guide](https://github.com/TouchDesigner/TDMCP/blob/2025.30000/docs/claude-desktop.md).

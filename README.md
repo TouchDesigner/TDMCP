@@ -61,7 +61,7 @@ Start with Claude Desktop.
 Requires **TouchDesigner 2025.33230 or newer**, and for the steps below, an
 agent CLI that is already installed.
 
-1. Download `TDMCP.tox` from [Releases](https://github.com/TouchDesigner/TDMCP/releases)
+1. Download `tdmcp.tox` from [Releases](https://github.com/TouchDesigner/TDMCP/releases)
    and drag it into your project.
 2. Turn on **Active** on the component's MCP page.
 3. On the same page, pick your agent under **Install For**. Leave **Install
@@ -97,9 +97,9 @@ Every release carries the same files.
 
 | File | What it is |
 |---|---|
-| **TDMCP.tox** | The component. This is the server. |
+| **tdmcp.tox** | The component. This is the server. |
 | **derivative_tdmcp.plugin** | The connection and the skills as one Claude plugin, for Claude Desktop and Claude Code. Other agents do not need it: they register the server with **Add MCP** and get the skills from **Install Skills**. |
-| **TDMCP.json** | The version and checksum of the `.tox`, which the About page's **Update** button verifies. Nothing to do with it by hand. |
+| **tdmcp.json** | The version and checksum of the `.tox`, which the About page's **Update** button verifies. Nothing to do with it by hand. |
 
 ## What you can do
 

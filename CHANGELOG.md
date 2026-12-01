@@ -11,6 +11,74 @@ matching tag.
 This changelog begins at the first public release. Earlier versions were
 internal builds and were never published.
 
+## [1.1.59] — 2026-12-01
+
+**If you updated from 1.1.55 or earlier with the Update button, check Ask for
+authentication on the component's MCP page.** Update keeps your settings, and
+until 1.1.56 that setting shipped off, so an updated component can still have
+sign-in off without anyone having chosen it.
+
+### Documentation
+- **The Claude Desktop plugin needs Node.js 18 or later.** The guides said
+  nothing else had to be installed. Claude Desktop runs a plugin's server with
+  the `node` on your computer and does not use its built-in one, so without
+  Node.js the server fails the moment it starts. The plugin README, the
+  Claude Desktop guide and the release page now list it, and the guide has a
+  troubleshooting entry for the failure.
+- **The plugin README lists the component's outside connections.** It said
+  the plugin sends nothing anywhere else. The plugin connects only to
+  TouchDesigner on this machine; the component connects to GitHub for
+  **Install Skills** and **Update**, and to `docs.derivative.ca` for
+  documentation the local copy lacks. The plugin manifest now carries the
+  privacy policy and support links, and the README's links no longer point
+  to a `main` branch.
+
+### Changed
+- **The release files are named `tdmcp.tox` and `tdmcp.json`.** Releases up
+  to 1.1.58 named them `TDMCP.tox` and `TDMCP.json`. Update in 1.1.58 reads
+  either name; a component older than 1.1.58 cannot Update to this release,
+  so download `tdmcp.tox` from the release and replace it by hand.
+- **mcp-remote 0.17.2** in the Claude Desktop bridge and in the generated
+  `claude mcp add` command, up from 0.16.6. It keeps a loopback client
+  registration stored without a port, stops opening a sign-in tab for every
+  refused request on a kept-alive connection, and fails a request whose
+  response ends without an answer instead of waiting.
+- **Authentication off is never silent.** With **Ask for authentication**
+  off, the textport line printed when the server starts listening says
+  `NO sign-in: anything on this computer can control TouchDesigner`, switching
+  it off prints a warning and writes `auth_changed` to the event log, and
+  `project_info` reports it under `configNotes`, so a connected agent can
+  tell you. Nothing switches it back on: off remains a choice for a silent
+  local setup.
+- **Update does not carry authentication off from before 1.1.56.** An update
+  from a component older than 1.1.56 leaves **Ask for authentication** at its
+  shipped value, on, and Update Status says so. From 1.1.56 on, the setting
+  is carried like any other.
+
+### Fixed
+- **Every parameter's default is the value it ships with.** Resetting a
+  parameter to its default now gives the shipped setting. From 1.1.56 to
+  1.1.58 **Ask for authentication** shipped on with a default of off, so a
+  reset turned sign-in off; the same held for other parameters whose shipped
+  value differed from the value they were created with.
+- **`get_errors` reports Python errors from DAT callbacks.** An exception in
+  an Execute DAT, an extension or another callback is a script error, not a
+  cooking error, and was missing from the result. It is now listed under
+  `scriptErrors` with the traceback, the DAT's path and the line
+  (TouchDesigner/TDMCP#17).
+- **`get_errors` includes the GLSL compile log.** A shader that does not
+  compile reported only "has compile errors (Use Info DAT to see details)".
+  The log from the docked Info DAT, with line numbers, is now in `infoLog`
+  (TouchDesigner/TDMCP#17).
+- **`get_parameters` returns parameters asked for by name** even when they
+  are at their default, and never hides a bound or exported parameter as
+  default. A bound parameter reports `bindExpr`; an exported one reports
+  `exportOP` and `exportSource` (TouchDesigner/TDMCP#18).
+- **`get_parameters` survives a broken expression.** One expression that
+  could not evaluate failed the whole call with `internal_error`. It is now
+  reported as `error` in that parameter's entry, and the rest are returned
+  (TouchDesigner/TDMCP#19).
+
 ## [1.1.58] — 2026-11-14
 
 ### Claude Desktop needs Cowork
