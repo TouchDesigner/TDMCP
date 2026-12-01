@@ -11,6 +11,14 @@ matching tag.
 This changelog begins at the first public release. Earlier versions were
 internal builds and were never published.
 
+## [1.1.60] — 2026-12-01
+
+### Changed
+- **The plugin manifest links the licence as its terms of service**
+  (`termsOfServiceUrl`) and the Derivative forum for support (`supportUrl`),
+  for the Claude plugin directory listing. The Claude Desktop bundle's support
+  link is the forum too.
+
 ## [1.1.59] — 2026-12-01
 
 **If you updated from 1.1.55 or earlier with the Update button, check Ask for
