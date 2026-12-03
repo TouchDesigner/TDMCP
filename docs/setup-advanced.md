@@ -85,7 +85,7 @@ Headless also does not mount workspace skills. Install at user scope — see [Sk
 
 **You do not need HTTPS on this machine.** With the default **Server Address Scope** (Localhost only), every request travels over loopback, which nothing can intercept, so TLS adds nothing. Plain HTTP on `127.0.0.1` is the recommended setup: Claude Code connects to it directly, the Claude Desktop bundle speaks only HTTP, and the bridge accepts it with `--allow-http`. HTTPS is required only for **All interfaces**, where requests cross the network. Set it up for that, or when your environment forbids `--allow-http`.
 
-Turning **Use HTTPS** on changes the server's URL from `http://` to `https://`. Every client registered with the old URL stops connecting until you re-register it, and the Claude Desktop bundle goes silent. Turned on by mistake? See [Recovering from Use HTTPS](troubleshooting.md#recovering-from-use-https).
+Turning **Use HTTPS** on changes the server's URL from `http://` to `https://`. Every client registered with the old URL stops connecting until you re-register it, and the Claude plugin can no longer connect. Turned on by mistake? See [Recovering from Use HTTPS](troubleshooting.md#recovering-from-use-https).
 
 TDMCP uses a single user-level cert shared across every TD project, stored beside the mkcert root CA at `mkcert -CAROOT`:
 
@@ -176,13 +176,13 @@ bridge config is on its own page: [Claude Desktop](claude-desktop.md).
 
 ## Several clients on one instance
 
-It is common to have Claude Desktop (through `tdmcp.mcpb`) and Claude Code, or another agent, connected to the same TouchDesigner at once. That works, and needs no extra setup: each client keeps its own registration, so both can be called `touchdesigner`.
+It is common to have Claude Desktop (through the plugin) and Claude Code, or another agent, connected to the same TouchDesigner at once. That works, and needs no extra setup: both can be called `touchdesigner`.
 
 **What they share:** the TouchDesigner session itself. Both agents see and change the same network, the same parameters and the same undo history. Neither knows the other is there.
 
 **What they do not share:**
 
-- **Sign-in.** Each client registers and is allowed separately; the consent panel appears once for each.
+- **Sign-in.** Each client registers and is allowed separately; the consent panel appears once for each. The exception is the Claude plugin: Claude Desktop and Claude Code both run the plugin's bridge, which keeps one sign-in for the machine (`bridge_<port>.json` in the state folder), so allowing one allows the other and the panel appears once for both.
 - **Skills.** Each client reads its own skills folders. Claude Code and the Desktop Code tab share Claude Code's folders; Claude Desktop Cowork loads skills only from plugins, which is why the TDMCP plugin carries them. A plugin on the account also syncs to Claude Code, so a Claude Code user with the plugin needs no **Install Skills**. **Skills Status** warns if one client loads two copies.
 - **Conversation.** Each agent has only its own context, and does not see what the other just built.
 
@@ -190,7 +190,7 @@ It is common to have Claude Desktop (through `tdmcp.mcpb`) and Claude Code, or a
 
 - Give each agent its own COMP to work in, and say so in your prompt.
 - Or let one agent build while the other only reads: reviewing, inspecting values, viewing operators.
-- Watch **Connected Clients** on the component's Storage page. It lists every client that sent a request in the last 10 minutes, with the name and version it reports, and shows the Desktop bundle as `via tdmcp.mcpb <version>`.
+- Watch **Connected Clients** on the component's Storage page. It lists every client that sent a request in the last 10 minutes, with the name and version it reports, and shows the plugin as `via plugin <version>`. Clients are told apart by their sign-in, so Claude Desktop and Claude Code connected through the plugin share one line, under the name of whichever connected last.
 - To stop all of them at once, press **Revoke Access** on the same page. Each must sign in and be allowed again.
 
 **Separate Server Names or ports are for separate TouchDesigner instances, not separate clients.** Two clients on one instance use the same port and the same name. Two instances need a different **Port** and **Server Name** each, as below.
@@ -244,7 +244,8 @@ Both buttons are on the component's **Storage** page, and both end every session
 | Client registrations and `oauth_clients_<port>.json` | **Kept** | **Removed**; the file stays, emptied |
 | What a connected client does next | Its next request is refused; it signs in again under its existing client id and the consent panel asks you again | Its next request is refused, and it must register as a new client, then sign in, and the consent panel asks you again |
 | Claude Code and other HTTP clients | Sign in again on their next request | Must register again; if one keeps failing, reconnect it (`/mcp` in Claude Code) |
-| Claude Desktop bridge (`tdmcp.mcpb`, `mcp-remote`) | Signs in again on its next request, under the client id it cached | **Stays refused** as `unknown_client_id`: it caches its client id in `~/.mcp-auth` and keeps presenting it. Delete that folder and turn the plugin off and on |
+| Claude plugin (1.1.61 and later) | Signs in again on its next request | Signs in again on its next request: it registers at every sign-in |
+| `mcp-remote` (manual config, and the plugin up to 1.1.60) | Signs in again on its next request, under the client id it cached | **Stays refused** as `unknown_client_id`: it caches its client id in `~/.mcp-auth` and keeps presenting it. Delete that folder and restart the client |
 | Logged as | `access_revoke tokens=<n> clients=<n>` | `store_clear clients=<n>` |
 
 **Use Revoke Access** to cut off every connected agent: after you stop working, when you are not sure what is connected, or before handing the machine to someone else. Nothing reconnects without you clicking **Allow** in the consent panel again, and nothing needs repair afterwards.

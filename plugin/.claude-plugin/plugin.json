@@ -1,8 +1,8 @@
 {
   "name": "touchdesigner",
   "displayName": "TouchDesigner",
-  "version": "1.1.60",
-  "description": "Collaborate with Claude to build and refine TouchDesigner projects.",
+  "version": "1.1.61",
+  "description": "Build and refine TouchDesigner projects with Claude. Claude gets full control of the project you allow, and runs Python inside TouchDesigner.",
   "author": {
     "name": "Derivative",
     "url": "https://derivative.ca"
@@ -21,5 +21,12 @@
     "generative"
   ],
   "icon": "./icon.png",
-  "mcpServers": "./tdmcp.mcpb"
+  "mcpServers": {
+    "tdmcp": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/bridge.js"
+      ]
+    }
+  }
 }

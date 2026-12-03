@@ -11,6 +11,35 @@ matching tag.
 This changelog begins at the first public release. Earlier versions were
 internal builds and were never published.
 
+## [1.1.61] — 2026-12-03
+
+This release changes the Claude plugin. The component's tools are unchanged.
+
+### Changed
+- **The plugin's bridge is one script shipped as source**,
+  `server/bridge.js`, with no dependencies beyond Node.js 18 or later. It
+  replaces the packed bundle `tdmcp.mcpb` and the copy of `mcp-remote` inside
+  it. It connects to `127.0.0.1` only, as before.
+- **The bridge registers at every sign-in and caches no client id**, so it
+  signs in again by itself after **Clear Registrations**; there is no
+  `~/.mcp-auth` folder to delete. Its access token is kept in the TDMCP state
+  folder as `bridge_<port>.json`.
+- **When Claude starts the plugin twice at once, one browser tab opens**: the
+  second bridge waits for the first one's sign-in.
+- **Claude Desktop and Claude Code share the plugin's sign-in**: one consent
+  panel covers both, and Connected Clients shows them on one line.
+- **When TouchDesigner closes during a session the bridge stays up** and
+  answers each call with an error that says so; it reconnects when the server
+  is back.
+- **The plugin description says that Claude runs Python inside
+  TouchDesigner.**
+- **The plugin README describes the event log** as `docs/security.md` does,
+  and gives a third prompt to try. `docs/security.md` says what the event log
+  records.
+- **Connected Clients and the version warnings name the plugin**
+  (`via plugin <version>`) where they named `tdmcp.mcpb`.
+- **The cleanup skill asks before deleting annotations** (TDMCP Skills 1.4.4).
+
 ## [1.1.60] — 2026-12-01
 
 ### Changed
