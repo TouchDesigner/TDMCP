@@ -107,6 +107,15 @@ Read-only tools such as `project_info`, `get_help` and `get_parameters` are
 marked as such in their MCP annotations, so clients that gate approvals on
 annotations can wave them through. Everything else is wrapped in an undo block.
 
+Five tools run Python that the agent writes: `execute_code` directly, and
+`set_parameters`, `create_operator`, `build_network` and `set_dat_content`
+through parameter expressions and script DATs, which TouchDesigner evaluates.
+They are marked destructive and open-world, and each one's description says
+what that Python can reach: files, the network and other programs, with your
+user account's access. `delete_operator` is marked destructive too.
+`pulse_parameter`, and the `pre_pulses` of `inspect_values` and
+`view_operator`, carry no code but can start a script already in the project.
+
 # Skills
 
 Skills teach the agent how TouchDesigner expects things to be done: builder guides per operator family, layout and performance conventions, and workflow skills for planning, reviewing and cleanup. Without them an agent will guess at parameter names and produce networks that look plausible and are wrong.

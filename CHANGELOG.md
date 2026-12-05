@@ -11,6 +11,24 @@ matching tag.
 This changelog begins at the first public release. Earlier versions were
 internal builds and were never published.
 
+## [1.1.62] — 2026-12-04
+
+This release changes what the plugin and the tools say about themselves. No
+tool behaves differently.
+
+### Changed
+- **Tools that run Python say what it can reach, and are marked
+  destructive.** `execute_code`, `set_parameters`, `create_operator`,
+  `build_network` and `set_dat_content` each state in their description that
+  the Python runs on the user's computer with the user's account and can read,
+  write and delete files, use the network and start other programs. All five
+  now carry `destructiveHint` and `openWorldHint`; before, only
+  `execute_code` did. A client that asks before destructive tools will ask
+  before these.
+- **The plugin README lists every tool**, what each does and which run code.
+- **The plugin description** says TouchDesigner must be installed and that
+  Claude writes and runs Python on the computer, with what that reaches.
+
 ## [1.1.61] — 2026-12-03
 
 This release changes the Claude plugin. The component's tools are unchanged.

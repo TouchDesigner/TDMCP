@@ -1,8 +1,8 @@
 {
   "name": "touchdesigner",
   "displayName": "TouchDesigner",
-  "version": "1.1.61",
-  "description": "Build and refine TouchDesigner projects with Claude. Claude gets full control of the project you allow, and runs Python inside TouchDesigner.",
+  "version": "1.1.62",
+  "description": "Build and refine TouchDesigner projects with Claude. TouchDesigner must be installed, with the tdmcp.tox component running in it. Claude gets full control of the project you allow: it writes and runs Python inside TouchDesigner on your computer, which can reach your files, the network and other programs.",
   "author": {
     "name": "Derivative",
     "url": "https://derivative.ca"

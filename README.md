@@ -132,8 +132,10 @@ client.
 
 ## Stay in control
 
-The server exposes `execute_code`, which runs Python inside TouchDesigner.
-Treat a connection to it as you would a shell on your machine.
+The server exposes `execute_code`, which runs Python the agent writes inside
+TouchDesigner. That Python has your user account's access: it can read, write
+and delete files, use the network and start other programs. Treat a connection
+to it as you would a shell on your machine.
 
 - **Authentication is on by default.** The first time a client connects,
   TouchDesigner shows a consent panel naming the client that is asking.
