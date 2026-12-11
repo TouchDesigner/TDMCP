@@ -1,6 +1,6 @@
 {
-  "version": "1.4.4",
-  "source": "TouchDesigner/TDMCPSkills release 1.4.4",
+  "version": "1.4.5",
+  "source": "TouchDesigner/TDMCPSkills release 1.4.5",
   "skills": [
     "td-build-planning",
     "td-chop-family",

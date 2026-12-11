@@ -11,6 +11,43 @@ matching tag.
 This changelog begins at the first public release. Earlier versions were
 internal builds and were never published.
 
+## [1.1.64] — 2026-12-10
+
+This release changes what the plugin, the docs and the tools say about
+themselves. One tool behaves differently: `edit_custom_parameters` refuses a
+default that is not a plain value. There was no 1.1.63 release.
+
+### Changed
+- **Every tool has a title.**
+- **Every tool that is not read-only is marked destructive.** That adds
+  `edit_custom_parameters`, `edit_operator`, `wiring`, `annotation`,
+  `reposition_operators`, `pulse_parameter`, `save_project`, `inspect_values`
+  and `view_operator`. A client that asks before destructive tools may ask
+  before these.
+- **`get_docs` is marked open-world**, since it can look a page up on
+  docs.derivative.ca.
+- **The plugin README, `docs/security.md` and `docs/component.md` say the same
+  thing about which tools run code.** Five take Python from the client. Every
+  other tool that changes something takes none but can start a script already
+  in the project. The README's table says so for each, and so does each
+  tool's own description.
+- **`edit_custom_parameters` types `default` in its schema and refuses
+  anything but a string, a number or a boolean.** A default was never
+  evaluated; anything else is now an error instead of being stored as text.
+- **The plugin README no longer says Claude asks before each tool.** That
+  depends on the user's and the organization's settings. With **Auto-accept
+  deletion** on and `delete_operator` already allowed, an operator is deleted
+  with no question, as one undo step.
+- **`save_project` says where it can write.** It can save to any path the
+  account can write and replace a file there.
+- **`set_dat_content` says that editing a synced DAT rewrites its file**, and
+  that TouchDesigner runs a script file again when it changes.
+- **`delete_operator`'s description names the Auto-accept deletion setting**
+  instead of "Yolo mode".
+- **The plugin ships TDMCP Skills 1.4.5.** `td-top-family` asks before
+  deleting leftover GLSL companion DATs, and three skill descriptions name
+  TouchDesigner.
+
 ## [1.1.62] — 2026-12-04
 
 This release changes what the plugin and the tools say about themselves. No

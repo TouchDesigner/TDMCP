@@ -95,13 +95,13 @@ Delete the whole folder to reset TDMCP. It is recreated on the next start.
 | `delete_operator` | Delete an operator. |
 | `annotation` | Create or edit network box annotations. |
 | `get_dat_content` | Read a DAT's text or table. |
-| `set_dat_content` | Write or edit a DAT, optionally synced to a file on disk. |
+| `set_dat_content` | Write or edit a DAT, optionally synced to a file in the project folder. Editing a synced DAT rewrites its file. |
 | `get_errors` | Cooking errors and warnings for an operator and its children. |
 | `inspect_values` | Runtime values of an operator: channels, pixels, points or cells. |
 | `view_operator` | Capture an operator's output as an image. |
 | `get_cook_performance` | Cook times, to find what is slowing a network down. |
 | `execute_code` | Run Python inside TouchDesigner. |
-| `save_project` | Save the project file. |
+| `save_project` | Save the project file, in place or to any path your account can write; replaces a file there when told to overwrite. |
 
 Read-only tools such as `project_info`, `get_help` and `get_parameters` are
 marked as such in their MCP annotations, so clients that gate approvals on
@@ -110,11 +110,26 @@ annotations can wave them through. Everything else is wrapped in an undo block.
 Five tools run Python that the agent writes: `execute_code` directly, and
 `set_parameters`, `create_operator`, `build_network` and `set_dat_content`
 through parameter expressions and script DATs, which TouchDesigner evaluates.
-They are marked destructive and open-world, and each one's description says
+They are marked open-world, and each one's description says
 what that Python can reach: files, the network and other programs, with your
-user account's access. `delete_operator` is marked destructive too.
-`pulse_parameter`, and the `pre_pulses` of `inspect_values` and
-`view_operator`, carry no code but can start a script already in the project.
+user account's access. Editing a DAT that is synced to a file rewrites the
+file, and TouchDesigner runs a script file again when it changes.
+
+The other tools that change something carry no code but can start a script
+already in the project: `pulse_parameter`, `edit_custom_parameters`, `wiring`,
+`edit_operator`, `reposition_operators`, `delete_operator`, `annotation`,
+`save_project`, and the `pre_pulses` of `inspect_values` and `view_operator`.
+A project can hold scripts that run when a parameter, a connection, a flag, a
+name, a position or the project file changes, or when an operator is created
+or deleted. Each of these tools says so in its description.
+`save_project` can write to any path your account can write and replace a
+file there.
+
+Every tool has a title. Every tool that is not read-only is marked
+destructive, since it modifies or deletes something or can pulse a parameter.
+`get_docs` is read-only and marked open-world, because it can ask
+docs.derivative.ca for a page. `edit_custom_parameters` stores a default as a
+constant and refuses anything but a string, a number or a boolean there.
 
 # Skills
 

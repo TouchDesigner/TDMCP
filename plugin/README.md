@@ -47,7 +47,7 @@ Keep TouchDesigner open with **Active** on while you work.
   script, `server/bridge.js`, that passes messages between Claude and
   TouchDesigner. It is plain source and uses nothing but Node.js.
 - 19 skills that teach Claude how TouchDesigner networks are built (TDMCP
-  Skills 1.4.4). They need no install of their own.
+  Skills 1.4.5). They need no install of their own.
 
 Use the `tdmcp.tox` from the same release as this plugin. To update, upload the
 newer plugin over this one and restart Claude Desktop.
@@ -69,27 +69,40 @@ is the full list for the release this plugin belongs to.
 | `get_parameters` | Read parameter values from one or more operators. | No |
 | `set_parameters` | Set parameter values on one or more operators, as values or as Python expressions. | Yes: an expression is Python that TouchDesigner evaluates |
 | `pulse_parameter` | Pulse a pulse-type parameter. | No, but it can start a script already in the project |
-| `edit_custom_parameters` | Add, edit, sort, rename or delete custom parameters on a COMP. | No |
+| `edit_custom_parameters` | Add, edit, sort, rename or delete custom parameters on a COMP. | No, but it can start a script already in the project |
 | `create_operator` | Create an operator with its position and parameters, which may be Python expressions. | Yes: parameters may be expressions |
 | `build_network` | Create and wire several operators in one call, with parameters that may be Python expressions. | Yes: parameters may be expressions |
-| `wiring` | Connect or disconnect operators. | No |
-| `edit_operator` | Rename, copy, move, retype, reposition, flag or color an operator. | No |
-| `reposition_operators` | Move several operators in one call. | No |
-| `delete_operator` | Delete an operator. | No |
-| `annotation` | Create or edit network box annotations. | No |
+| `wiring` | Connect or disconnect operators. | No, but it can start a script already in the project |
+| `edit_operator` | Rename, copy, move, retype, reposition, flag or color an operator. | No, but it can start a script already in the project |
+| `reposition_operators` | Move several operators in one call. | No, but it can start a script already in the project |
+| `delete_operator` | Delete an operator. | No, but it can start a script already in the project |
+| `annotation` | Create or edit network box annotations. | No, but it can start a script already in the project |
 | `get_dat_content` | Read a DAT's text or table. | No |
-| `set_dat_content` | Write or edit a DAT, including Python script DATs, optionally synced to a file in the project folder. | Yes: script DATs are Python that TouchDesigner runs |
+| `set_dat_content` | Write or edit a DAT, including Python script DATs, optionally synced to a file in the project folder. Editing a DAT that is synced to a file rewrites the file. | Yes: script DATs are Python that TouchDesigner runs, and a synced script file runs again when it is edited |
 | `get_errors` | Cooking errors and warnings for an operator and its children. | No |
 | `inspect_values` | Runtime values of an operator: channels, pixels, points or cells. Can pulse parameters first. | No, but it can start a script already in the project |
 | `view_operator` | Capture an operator's output as an image. Can pulse parameters first. | No, but it can start a script already in the project |
 | `get_cook_performance` | Cook times, to find what is slowing a network down. | No |
 | `execute_code` | Run Python that Claude writes, inside TouchDesigner. | Yes: runs the Python Claude sends |
-| `save_project` | Save the project file. | No |
+| `save_project` | Save the project file, in place or to any path your account can write. When told to overwrite, it replaces a file already at that path. | No, but it can start a script already in the project |
 
-A tool marked **Yes** runs Python that Claude writes. The component marks
-those five as destructive in what it tells Claude, and each one's own
-description states what the Python can reach. Every tool that changes the
-project is one undo step in TouchDesigner.
+A tool marked **Yes** runs Python that Claude writes. Each of those five
+states in its own description what the Python can reach.
+
+The other tools that change something take no Python from Claude, but none of
+them is free of code. A TouchDesigner project can hold scripts that run when a
+parameter, a connection, a flag, a name, a position or the project file
+changes, or when an operator is created or deleted, so any change can start
+one. Each of those tools says so in its own description. Only the tools that
+read are data only.
+
+In what it tells Claude, the component gives every tool a title and marks
+every tool that is not a plain **No** as destructive. The tools marked **No**
+are marked read-only. `get_docs` is also marked as reaching outside the
+computer, because it can look a page up on docs.derivative.ca.
+
+Every tool that changes the project is one undo step in TouchDesigner. A file
+that `save_project` or `set_dat_content` writes is not undone.
 
 ## Safety
 
@@ -109,10 +122,16 @@ Treat the connection like a terminal on your computer.
 
 Neither the plugin nor the component approves a tool call for you. The plugin
 ships no permission settings, hooks or allow-lists, and no skill grants
-itself a tool. Claude asks before it uses a tool, and what you allow, once or
-always, is your choice in Claude. One setting in the component skips a
-confirmation: **Auto-accept deletion**, on by default, lets `delete_operator`
-delete without TouchDesigner's own dialog. It is described in
+itself a tool. Whether Claude asks before it uses a tool depends on your
+settings in Claude, your organization's settings and the conversation's
+permission mode. A tool you have already allowed runs without a question.
+
+One setting in the component skips a confirmation: **Auto-accept deletion**,
+on by default, lets `delete_operator` delete without TouchDesigner's own
+dialog. If you have also allowed `delete_operator` in Claude, an operator is
+deleted with no question from Claude or from TouchDesigner. The deletion is
+one undo step in TouchDesigner. Turn the setting off to confirm each deletion
+in TouchDesigner. It is described in
 [Security and privacy](https://github.com/TouchDesigner/TDMCP/blob/2025.30000/docs/security.md).
 
 The plugin connects only to TouchDesigner on this machine (`127.0.0.1`). It
